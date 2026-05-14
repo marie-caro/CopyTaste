@@ -6,6 +6,11 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		116C0B5D2FB27E1B005595CE /* RiveRuntime in Frameworks */ = {isa = PBXBuildFile; productRef = 116C0B5C2FB27E1B005595CE /* RiveRuntime */; };
+		11F6BF8C2FB5EEAF00B04325 /* loadingAnimation.riv in Resources */ = {isa = PBXBuildFile; fileRef = 11F6BF8B2FB5EEAF00B04325 /* loadingAnimation.riv */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		1186953E2FAB9B4E00EB6674 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +32,7 @@
 		1186952E2FAB9B4C00EB6674 /* ux-lab.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ux-lab.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		1186953D2FAB9B4E00EB6674 /* ux-labTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ux-labTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
 		118695472FAB9B4E00EB6674 /* ux-labUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ux-labUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		11F6BF8B2FB5EEAF00B04325 /* loadingAnimation.riv */ = {isa = PBXFileReference; lastKnownFileType = file; path = loadingAnimation.riv; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -52,6 +58,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				116C0B5D2FB27E1B005595CE /* RiveRuntime in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -75,6 +82,7 @@
 		118695252FAB9B4C00EB6674 = {
 			isa = PBXGroup;
 			children = (
+				11F6BF8B2FB5EEAF00B04325 /* loadingAnimation.riv */,
 				118695302FAB9B4C00EB6674 /* ux-lab */,
 				118695402FAB9B4E00EB6674 /* ux-labTests */,
 				1186954A2FAB9B4E00EB6674 /* ux-labUITests */,
@@ -112,6 +120,7 @@
 			);
 			name = "ux-lab";
 			packageProductDependencies = (
+				116C0B5C2FB27E1B005595CE /* RiveRuntime */,
 			);
 			productName = "ux-lab";
 			productReference = 1186952E2FAB9B4C00EB6674 /* ux-lab.app */;
@@ -195,6 +204,9 @@
 			);
 			mainGroup = 118695252FAB9B4C00EB6674;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				116C0B5B2FB27E1B005595CE /* XCRemoteSwiftPackageReference "rive-ios" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 1186952F2FAB9B4C00EB6674 /* Products */;
 			projectDirPath = "";
@@ -212,6 +224,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				11F6BF8C2FB5EEAF00B04325 /* loadingAnimation.riv in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -605,6 +618,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		116C0B5B2FB27E1B005595CE /* XCRemoteSwiftPackageReference "rive-ios" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/rive-app/rive-ios";
+			requirement = {
+				branch = main;
+				kind = branch;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		116C0B5C2FB27E1B005595CE /* RiveRuntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 116C0B5B2FB27E1B005595CE /* XCRemoteSwiftPackageReference "rive-ios" */;
+			productName = RiveRuntime;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 118695262FAB9B4C00EB6674 /* Project object */;
 }
