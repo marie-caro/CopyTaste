@@ -3,27 +3,36 @@ import SwiftUI
 @Observable
 class CaseStudyDetailViewModel {
   var caseStudy: CaseStudyModel
-  var selectedVariant: VariantModel? = nil
-  
-  init(
-    _ caseStudy: CaseStudyModel,
-    _ selectedVariant: VariantModel? = nil
-  ) {
-    self.caseStudy = caseStudy
-    self.selectedVariant = selectedVariant
+
+  enum CaseStudyTab {
+      case overview
+      case variants
   }
+  
+  var selectedView = 0
+  var selectedTab: CaseStudyTab = .overview
+  var selectedVariant = 0
+  var visibleCards: Set<UUID> = []
+
+  init(_ caseStudy: CaseStudyModel) {
+    self.caseStudy = caseStudy
+  }
+}
+
+enum CaseStudyType {
+    case loading
+    case error
 }
 
 struct CaseStudyModel: Identifiable {
   var id = UUID()
 
+  var type: CaseStudyType
   var title: String
   var description: String
   var problem: String
   var choiceFocus: String
   var variants: [VariantModel]
-  
-  
   }
 
 struct VariantModel: Identifiable {

@@ -9,9 +9,10 @@ struct HomeView: View {
         .font(.title)
       ForEach(viewModel.caseStudies) { caseStudy in
         NavigationLink {
-          CaseStudyDetailView(
-            viewModel: CaseStudyDetailViewModel(caseStudy)
-          )
+          switch caseStudy.type {
+          case .loading: LoadingCaseStudyDetailView(viewModel: CaseStudyDetailViewModel(caseStudy))
+          case .error:   ErrorCaseStudyDetailView(viewModel: CaseStudyDetailViewModel(caseStudy))
+          }
         } label: {
           Text(caseStudy.title)
             .font(.caption)
@@ -20,7 +21,6 @@ struct HomeView: View {
     }
   }
 }
-
 
 @Observable
 class HomeViewModel {

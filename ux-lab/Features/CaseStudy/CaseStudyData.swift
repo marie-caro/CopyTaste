@@ -2,6 +2,7 @@
 import SwiftUI
 
 let loadingStatesCaseStudy = CaseStudyModel(
+  type: .loading,
   title: "Loading States",
   description: "Exploring how different loading strategies affect perceived performance and user trust.",
   problem: "Users abandon apps when loading feedback is unclear or feels slow, even if performance is acceptable.",
@@ -53,6 +54,7 @@ let loadingStatesCaseStudy = CaseStudyModel(
 )
 
 let errorHandlingCaseStudy = CaseStudyModel(
+  type: .error,
   title: "Error Handling Patterns",
   description: "How different error representations affect user trust and recovery behavior.",
   problem: "Poor error messaging leads to confusion, frustration, and app abandonment.",

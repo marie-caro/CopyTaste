@@ -1,16 +1,11 @@
 import RiveRuntime
 import SwiftUI
 
-struct CaseStudyDetailView: View {
-  @State var viewModel: CaseStudyDetailViewModel
-  @State private var selectedView = 0
-  @State private var selectedVariant = 0
-
-  @State private var isSkeletonLoading: Bool = true
-  @State private var visibleCards: Set<UUID> = []
+struct LoadingCaseStudyDetailView: View {
+  @Bindable var viewModel: CaseStudyDetailViewModel
 
   let toolbarTitles = ["Overview", "Variants"]
-  let variantToolbarTitles = ["Spinner", "Skeleton", "Animation", "Progressive", "Line"]
+  let variantToolbarTitles = ["Spinner", "Skeleton", "Progressive", "Animation"]
   let cards: [Card] = [
     Card(label: "Pizza & Calzone", description: "Carottes Cuites dans la casserole, 30 minutes plus tard dand l'assiette"),
     Card(label: "Pizza & Calzone", description: "Carottes Cuites dans la casserole, 30 minutes plus tard dand l'assiette"),
@@ -19,16 +14,14 @@ struct CaseStudyDetailView: View {
 
   var body: some View {
     VStack() {
-      SegmentedToolbar(titles: toolbarTitles, selectedIndex: $selectedView)
-        .padding(.top, Spacing.xs)
-      if selectedView == 0 {
-        overviewContent
-      } else {
-        variantsContent
-      }
+      SegmentedToolbar(
+          titles: toolbarTitles,
+          selectedIndex: $viewModel.selectedView
+      )
+      if viewModel.selectedView == 0 { overviewContent }
+      else { variantsContent }
       Spacer()
     }
-    //.frame(maxWidth: .infinity)
   }
 
   private var overviewContent: some View {
@@ -40,7 +33,7 @@ struct CaseStudyDetailView: View {
       Text(viewModel.caseStudy.problem)
       Text(viewModel.caseStudy.choiceFocus)
       
-      ForEach(viewModel.caseStudy.variants) { variant in
+      ForEach(viewModel.caseStudy.variants, id: \.title) { variant in
           variantView(variant: variant)
       }
     }
@@ -51,38 +44,35 @@ struct CaseStudyDetailView: View {
   @ViewBuilder
   private var variantsContent: some View {
     VStack {
-      SegmentedToolbar(titles: variantToolbarTitles, selectedIndex: $selectedVariant, size: .xs)
+      SegmentedToolbar(titles: variantToolbarTitles, selectedIndex: $viewModel.selectedVariant, size: .xs)
         .padding(.bottom, Spacing.lg)
-      if selectedVariant == 0 {
+      if viewModel.selectedVariant == 0 {
         spinnerView
-      } else  if selectedVariant == 1 {
+      } else  if viewModel.selectedVariant == 1 {
         skeletonView
-      } else if selectedVariant == 2 {
-        animationView()
-      } else if selectedVariant == 3 {
+      } else if viewModel.selectedVariant == 2 {
         progressiveView
-          .onAppear {visibleCards.removeAll()}
+          .onAppear {viewModel.visibleCards.removeAll()}
       } else {
-        progressiveView
+        animationView()
       }
     }
   }
   
   private var spinnerView : some View {
-    VStack(alignment: .center, spacing: Spacing.md) {
+    VStack(alignment: .center, spacing: Spacing.lg) {
       Spacer()
       Spinner()
-      Text("Loading contacts")
+      Text("Loading Pizza Menu")
       Spacer()
     }
   }
 
   private var skeletonView : some View {
     VStack {
-      Toggle("Loading", isOn: $isSkeletonLoading)
       ForEach(cards) { card in
         card
-          .skeleton(isLoading: isSkeletonLoading)
+          .skeleton(isLoading: true)
       }
     }
   }
@@ -102,16 +92,17 @@ struct CaseStudyDetailView: View {
     VStack(spacing: Spacing.md) {
       ForEach(Array(cards.enumerated()), id: \.element.id) { index, card in
         card
-          .opacity(visibleCards.contains(card.id) ? 1 : 0)
-          .animation(.easeInOut(duration: 0.4), value: visibleCards)
+          .opacity(viewModel.visibleCards.contains(card.id) ? 1 : 0)
+          .animation(.easeInOut(duration: 0.4), value: viewModel.visibleCards)
           .task {
-            guard !visibleCards.contains(card.id) else { return }
+            guard !viewModel.visibleCards.contains(card.id) else { return }
             try? await Task.sleep(for: .seconds(Double(index) * 2))
-            visibleCards.insert(card.id)
+            viewModel.visibleCards.insert(card.id)
           }
       }
     }
   }
+
   @ViewBuilder
   private func variantView(variant: VariantModel) -> some View {
     VStack(alignment: .leading, spacing: Spacing.xs) {
